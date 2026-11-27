@@ -17,7 +17,7 @@ jobs:
           Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' `
                              -Name "UserAuthentication" -Value 0 -Force
           Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' `
-                             -Name "SecurityLayer" -Value 0 -Force
+                             -Name "SecurityLayer" -Value 2 -Force
 
           # Remove any existing rule with the same name to avoid duplication
           netsh advfirewall firewall delete rule name="RDP-Tailscale"
@@ -108,15 +108,15 @@ jobs:
                       }
 
                       Invoke-WebRequest -Uri $downloadUrl -OutFile $downloadPath -UseBasicParsing
-                      Write-Host "? Downloads.bat copied to $downloadPath"
+                      Write-Host "Downloads.bat copied to $downloadPath"
 
                       # Run the batch file for the first time
                       cmd /c $downloadPath
-                      Write-Host "? Downloads.bat executed successfully"
+                      Write-Host "Downloads.bat executed successfully"
                       break
                   }
                   catch {
-                      Write-Host "? Error copying or executing Downloads.bat: $($_.Exception.Message)"
+                      Write-Host "Error copying or executing Downloads.bat: $($_.Exception.Message)"
                       break
                   }
               }
